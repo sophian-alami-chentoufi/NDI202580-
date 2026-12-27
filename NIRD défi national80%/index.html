@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Résistance – Village Numérique</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/boutonChatBot.css">
+</head>
+<body>
+
+<canvas id="matrix-bg"></canvas>
+
+<div class="scanlines"></div>
+
+<div id="start-screen" style="
+        position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+        background: black; z-index: 10000; color: white;
+        display: flex; justify-content: center; align-items: center;
+        font-family: 'Press Start 2P', cursive; cursor: pointer;
+        flex-direction: column; text-align: center; gap: 20px;">
+
+    <h1 style="font-size: 2rem; color: #3498db; text-shadow: 2px 2px 0 #000;">NIRD RÉSISTANCE</h1>
+    <p class="blink" style="color: #888;">[ CLIQUEZ POUR INITIALISER LE SYSTÈME ]</p>
+</div>
+
+<div id="intro-overlay">
+    <audio id="intro-music" loop preload="auto">
+        <source src="assets/music/intro_theme.wav" type="audio/wav">
+        <source src="assets/music/intro_theme.mp3" type="audio/mpeg">
+    </audio>
+
+    <audio id="typing-sound" preload="auto">
+        <source src="assets/music/typing.wav" type="audio/wav">
+        <source src="assets/music/typing.mp3" type="audio/mpeg">
+    </audio>
+
+    <audio id="impact-sound" preload="auto">
+        <source src="assets/music/impact.wav" type="audio/wav">
+        <source src="assets/music/impact.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="intro-content">
+        <div class="intro-image-container">
+            <img id="intro-img" src="" alt="Intro Story" class="pixel-sepia">
+        </div>
+
+        <div id="intro-text-container">
+            <p id="intro-text"></p>
+        </div>
+
+        <div class="intro-controls">
+            <span class="blink">[CLIQUEZ OU ESPACE POUR CONTINUER]</span>
+            <button id="skip-intro" class="skip-btn">PASSER L'INTRO >></button>
+        </div>
+    </div>
+</div>
+
+<div id="app-container">
+
+    <header id="main-header">
+        <h1>🛡️ NIRD Résistance</h1>
+        <p>David contre Goliath : gérez la transition numérique de votre établissement !</p>
+    </header>
+
+    <section id="context-info" class="context-panel" style="margin-bottom: 20px;">
+        <h2>▶️ Contexte de la Mission (NIRD)</h2>
+        <p>Le **NIRD** (Numérique Inclusif Responsable et Durable) est votre objectif. Chaque décision que vous prenez impacte votre alignement éthique, votre autonomie face aux GAFAM et l'empreinte carbone de l'établissement. Atteignez un score NIRD élevé pour gagner la guerre numérique !</p>
+
+        <p style="font-family: 'VT323', monospace; font-size: 0.85rem; color: #facc15; margin-top: 15px; border-top: 1px dashed rgba(255, 255, 255, 0.2); padding-top: 10px;">
+            > DIAGNOSTIC : ALLUMER UNE LAMPE.<br>
+            > RUBE GOLDBERG :
+            <a href="https://webinfo.iutmontp.univ-montp2.fr/~alamis/index.html" target="_blank"
+               style="color: #2ecc71; text-decoration: none; text-shadow: 0 0 3px #2ecc71;">[VOIR LE TUTO]</a>
+        </p>
+    </section>
+
+    <section id="gauges-display" class="indicators-panel">
+        <h2>🌍 L'état de votre Village Numérique</h2>
+        <div class="gauge" data-indicator="nird">
+            <span class="label">Alignement NIRD : </span>
+            <div class="bar-wrapper"><div class="bar" style="width: 0%;"></div></div>
+            <span class="value">0</span>
+        </div>
+
+    </section>
+
+    <main id="game-area">
+
+        <section id="scenario-area" class="context-panel">
+            <div style="display: flex; align-items: flex-start; gap: 15px;">
+
+                <div class="avatar-container">
+                    <div class="avatar-scanline"></div>
+                    <img id="npc-avatar" src="https://api.dicebear.com/7.x/pixel-art/svg?seed=NIRD" alt="IA Avatar">
+                    <div class="avatar-glitch-layer"></div>
+                </div>
+
+                <div>
+                    <h2>Mission en cours...</h2>
+                    <div id="scenario-text">
+                        Chargement de la simulation...
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div id="skills-hud"></div>
+
+        <section id="choices-area" class="choices-panel">
+            <button id="start-button" class="action-button">Démarrer la transition !</button>
+        </section>
+
+        <section id="feedback-area" class="feedback-panel">
+        </section>
+
+    </main>
+
+    <footer id="main-footer">
+        <p>© Nuit de l'Info 2025 – 80% – Sendouk Mohamed / Alami-Chentoufi Sophian</p>
+    </footer>
+
+</div>
+
+<div id="eco-toggle" onclick="UI.toggleEcoMode()" style="display: none;">
+    <span class="led"></span> VISION NIRD
+</div>
+
+<div id="crt-overlay"></div>
+
+<div id="sys-terminal" style="display: none;">
+    <div class="terminal-header">
+        <div class="header-title">
+            <span class="status-dot"></span> SYSTEM_MONITOR_NIRD
+        </div>
+        <button class="term-btn" onclick="UI.toggleTerminal()">[ _ ]</button>
+    </div>
+    <div id="terminal-logs">
+        <div class="log-line">INITIALISATION CORE...</div>
+    </div>
+</div>
+<div id="chatbot-button" onclick="toggleChat()"style="display: none;">
+    💬
+</div>
+
+<div id="chatbot-window">
+    <div id="chatbot-header">
+        <img src="img/pnj.png" id="bot-avatar">
+        <span>Jean Mich</span>
+        <button id="close-chat" onclick="toggleChat()">✖</button>
+    </div>
+
+    <div id="chatbot-messages">
+    </div>
+
+    <div id="chatbot-input-zone">
+        <input id="chatbot-input" type="text" placeholder="Dis un truc...">
+        <button id="send-btn" onclick="sendChatbotMessage()">></button>
+    </div>
+</div>
+
+<script src="js/state.js"></script>
+<script src="js/scenarios.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/main.js"></script>
+<script src="js/intro.js"></script>
+<script src="js/chatBot.js"></script>
+
+</body>
+</html>

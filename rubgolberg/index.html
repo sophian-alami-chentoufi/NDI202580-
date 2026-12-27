@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Machine Rube Goldberg — Lecture vidéo (Thème Minecraft)</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+    <style>
+        :root{
+            --bg:#0b0b0b;
+            --panel:#1f1f1f;
+            --accent:#6a9b3f;
+            --dirt:#8b5a2b;
+            --stone:#6b6b6b;
+            --text:#eaeaea;
+        }
+        *{box-sizing:border-box}
+        html,body{
+            height:100%;
+            margin:0;
+            background: linear-gradient(
+                    180deg,
+                    #244d1a 0%,
+                    #2f6b26 35%,
+                    #1b3a12 70%,
+                    #0f260b 100%
+            );
+            color:var(--text);
+            font-family: "Helvetica Neue", Arial, sans-serif;
+            animation: fadeIn 1.2s ease-out;
+        }
+
+        @keyframes fadeIn{
+            from{opacity:0}
+            to{opacity:1}
+        }
+
+        .wrapper{
+            min-height:100vh;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            padding:32px;
+        }
+
+        .card{
+            width:100%;
+            max-width:900px;
+            border-radius:10px;
+            padding:18px;
+            background:linear-gradient(180deg, rgba(255,255,255,0.04), rgba(0,0,0,0.25));
+            box-shadow:0 8px 30px rgba(0,0,0,0.6);
+            border:6px solid;
+            border-image: linear-gradient(90deg, var(--dirt), var(--stone)) 1;
+            opacity:0;
+            transform: translateY(20px);
+            animation: cardIn 0.8s ease-out forwards 0.3s;
+        }
+
+        @keyframes cardIn {
+            to {
+                opacity:1;
+                transform: translateY(0);
+            }
+        }
+
+        .title{
+            display:flex;
+            gap:12px;
+            align-items:center;
+            margin-bottom:12px;
+        }
+        .logo{
+            width:54px;height:54px;
+            border-radius:6px;
+            background:linear-gradient(180deg,var(--accent),#3a6f28);
+            display:flex;align-items:center;justify-content:center;
+            font-family:"Press Start 2P";font-size:20px;color:#fff;
+        }
+        .title h1, .title h2{
+            margin:0;font-size:16px;font-family:"Press Start 2P";
+        }
+
+        .video-wrap{
+            position:relative;
+            width:100%;
+            padding-top:56.25%;
+            border-radius:8px;
+            overflow:hidden;
+            box-shadow:0 8px 30px rgba(0,0,0,0.6);
+            border:4px solid rgba(0,0,0,0.5);
+            cursor: pointer;
+            transition: transform 0.25s;
+        }
+
+        /* Zoom sur survol */
+        .video-wrap:hover {
+            transform: scale(1.03);
+            filter: brightness(1.1);
+        }
+
+        /* Tremblement clic */
+        .shake {
+            animation: shakeAnim 0.25s;
+        }
+
+        @keyframes shakeAnim {
+            0% { transform: translate(1px, 1px) rotate(0deg); }
+            20% { transform: translate(-2px, 0px) rotate(-1deg); }
+            40% { transform: translate(2px, -1px) rotate(1deg); }
+            60% { transform: translate(-1px, 2px) rotate(0deg); }
+            80% { transform: translate(1px, -2px) rotate(1deg); }
+            100% { transform: translate(0px, 0px) rotate(0deg); }
+        }
+
+        .thumbnail{
+            position:absolute;
+            top:0;left:0;
+            width:100%;
+            height:100%;
+            object-fit:cover;
+            image-rendering: pixelated; /* effet minecraft */
+        }
+
+        .note{
+            margin-top:12px;
+            font-size:12px;
+            opacity:0.8;
+        }
+
+        /* Particules XP */
+        .xp {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: #7CFC00;
+            border-radius: 50%;
+            opacity: 0.9;
+            animation: xpFloat 1.2s linear forwards;
+        }
+
+        @keyframes xpFloat {
+            from { transform: translateY(0) scale(1); opacity: 1; }
+            to { transform: translateY(-80px) scale(0.3); opacity: 0; }
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="wrapper">
+    <div class="card">
+        <div class="title">
+            <div class="logo">MG</div>
+            <h1>RubeGoldberg — Machine Minecraft (vidéo)</h1>
+            <h2>Tuto: Comment allumer une lampe ?</h2>
+        </div>
+
+        <div class="video-wrap" id="video"
+             onclick="openVideo()">
+
+            <img class="thumbnail" src="miniaRubGoldberg.png" alt="Machine Rube Goldberg Minecraft">
+        </div>
+
+        <div class="note">
+            Cliquez sur la miniature pour ouvrir la vidéo sur YouTube.
+        </div>
+    </div>
+</div>
+
+<script>
+
+    function openVideo() {
+
+        const vid = document.getElementById("video");
+
+        // Tremblement
+        vid.classList.add("shake");
+        setTimeout(()=> vid.classList.remove("shake"), 250);
+
+        // Effet particules XP
+        for(let i=0; i<6; i++){
+            spawnXP(vid);
+        }
+
+        // Redirection
+        setTimeout(()=>{
+            window.open('https://youtu.be/p2jB_n1TQX0', '_blank');
+        }, 200);
+    }
+
+    function spawnXP(container){
+        const xp = document.createElement("div");
+        xp.className = "xp";
+
+        xp.style.left = (Math.random()*80+10) + "%";
+        xp.style.bottom = "10px";
+
+        container.appendChild(xp);
+
+        setTimeout(()=> xp.remove(), 1200);
+    }
+
+</script>
+
+</body>
+</html>

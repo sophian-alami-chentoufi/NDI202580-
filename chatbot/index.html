@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Chatbot Inutile</title>
+
+    <link rel="stylesheet" href="monCss.css">
+</head>
+
+<body>
+
+<!-- Bouton flottant -->
+<div id="chatbot-button" onclick="toggleChat()">
+    💬
+</div>
+
+<!-- Fenêtre du chatbot -->
+<div id="chatbot-window">
+    <div id="chatbot-header">
+        <img src="https://cdn-icons-png.flaticon.com/512/616/616430.png" id="bot-avatar">
+        <span>Jean Mich</span>
+        <button id="close-chat" onclick="toggleChat()">✖</button>
+    </div>
+
+    <div id="chatbot-messages"></div>
+
+    <div id="chatbot-input-zone">
+        <input id="chatbot-input" type="text" placeholder="Pose une question inutile...">
+        <button onclick="sendChatbotMessage()">Envoyer</button>
+    </div>
+</div>
+
+<!-- Charge Transformers.js -->
+<script src="https://cdn.jsdelivr.net/npm/@xenova/transformers/dist/transformers.min.js"></script>
+
+<!-- Ton fichier JS -->
+<script src="monJs.js"></script>
+
+</body>
+</html>
